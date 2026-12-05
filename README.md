@@ -2,98 +2,144 @@
 
 **Scan before you eat. Understand before you buy.**
 
-Nutri-Lens is a Bangla-first food label explainer for packaged food in Bangladesh. It turns nutrition facts, ingredients and declared allergens into plain Bangla and English, and lets people compare products side by side.
+Nutri-Lens is a Bangla-first food-label explainer prototype designed for packaged food consumers in Bangladesh. It helps people explore nutrition facts, understand ingredient names in Bangla and English, review declared allergens, and compare products side by side.
 
-Built for the Aethermind 2026 hackathon. Supports **SDG 12** (Responsible Consumption and Production) and **SDG 3** (Good Health and Well-being).
+Built for **Aethermind 2026**.
 
-> **This is a prototype.** All product records are invented demo data, and label analysis is simulated. Nothing here is real OCR, real product verification, or medical advice. Every simulated feature is labelled in the interface and listed in [SIMULATED.md](./SIMULATED.md).
+- **SDG 3:** Good Health and Well-being
+- **SDG 12:** Responsible Consumption and Production
 
-## Run it locally
+> **Prototype notice:** Nutri-Lens currently uses invented demo product records and simulated label analysis. It does not perform real OCR, verify real products, or provide medical advice. See [SIMULATED.md](./SIMULATED.md) for a transparent breakdown of implemented and simulated features.
 
-Requires Node.js 18.17 or newer.
+---
+
+## 🎥 YouTube project explanation
+
+Watch the Nutri-Lens project explanation and demonstration:
+
+[![Watch the Nutri-Lens video](https://img.youtube.com/vi/uv9knFAy9yo/0.jpg)](https://www.youtube.com/watch?v=uv9knFAy9yo)
+
+[Watch on YouTube](https://www.youtube.com/watch?v=uv9knFAy9yo)
+
+---
+
+## Key features
+
+- **Food-label scan demo:** Upload a label image, preview it, enter a barcode manually, or use camera barcode scanning where supported. The current label-analysis result is simulated.
+- **Bangla and English ingredient explanations:** Browse a searchable ingredient dictionary with simple explanations.
+- **Nutrition insights:** View declared sugar, carbohydrates, and sodium information with rule-based highlights.
+- **Allergen awareness:** Match selected allergens against ingredients and declared allergen statements. This is not an allergen-safety guarantee.
+- **Product comparison:** Compare two products using values both products declare.
+- **Explore products:** Search the demo catalogue, filter by category, and sort results.
+- **Personal lists:** Save products, view recently visited items, and manage a shopping basket.
+- **PDF comparison report:** Generate a comparison report in the browser.
+- **Product submission demo:** Fill out a product submission form with validation and preview.
+
+## Application pages
+
+| Route | Description |
+| --- | --- |
+| `/` | Landing page and project overview |
+| `/dashboard` | Search, quick scan, saved items, and discovery overview |
+| `/scan` | Label image preview, barcode entry/scanning, and demo analysis |
+| `/products/[id]` | Product nutrition, ingredients, declared allergens, and insights |
+| `/preferences` | Choose nutrition focus areas and allergen preferences |
+| `/compare` | Compare two products side by side |
+| `/explore` | Browse and filter the demo product catalogue |
+| `/submit` | Submit a product through the prototype form |
+| `/saved` | View saved products |
+| `/basket` | Manage shopping basket and lists |
+| `/ingredients` | Search the ingredient dictionary |
+| `/about` | Learn about the prototype and its limitations |
+
+## Run locally
+
+### Requirements
+
+- Node.js **18.17 or newer**
+- npm
+
+### Installation
 
 ```bash
+git clone https://github.com/<your-username>/<your-repository>.git
+cd <your-repository>
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Other commands:
+### Available commands
 
 ```bash
-npm run build       # production build
-npm start           # serve the production build
-npm run lint        # ESLint
-npm run typecheck   # TypeScript, no emit
+npm run dev       # Start the development server
+npm run build     # Create a production build
+npm start         # Run the production build
+npm run lint      # Run ESLint
+npm run typecheck # Run TypeScript checks
 ```
 
-No API keys, environment variables or paid services are needed.
+No API keys or environment variables are required for the current prototype.
 
-## Screens
+## Technology stack
 
-| Route | What it does |
-| --- | --- |
-| `/` | Landing page: hero, how it works, features, sample products, mission |
-| `/dashboard` | Welcome, search, quick scan, recently viewed, saved, discovery overview |
-| `/scan` | Label photo upload and preview, manual barcode entry, camera barcode scan, demo analysis, review and confirm |
-| `/products/[id]` | Product analysis: nutrition per serving and per 100 g, ingredients with Bangla explanations, declared allergens, rule-based insights, source and verification |
-| `/preferences` | Optional focus areas (sugar and carbohydrates, sodium, general awareness, declared allergens) |
-| `/compare` | Two products side by side, only values both declare |
-| `/explore` | Searchable catalogue with category filters |
-| `/submit` | Community product submission with live preview |
-| `/saved` | Saved products |
-| `/basket` | Shopping basket, lists and declared-value totals |
-| `/ingredients` | Searchable ingredient dictionary |
-| `/about` | What works, what is simulated, what a real launch needs |
+- **Next.js 14**
+- **React 18**
+- **TypeScript**
+- **Tailwind CSS**
+- **Lucide React**
 
-## How the insights work
+## How Nutri-Lens presents information
 
-Insights are rule-based and visible, with no hidden scoring.
+- Nutrition insights are rule-based and visible in the application.
+- Focus areas change which facts are highlighted; they do not diagnose conditions or recommend treatment.
+- Allergen matches are based on fixed word lists and declared label text. They cannot guarantee that a product is safe for someone with an allergy.
+- Missing nutrition values are shown as **Not declared**, not treated as zero or estimated.
+- Product comparisons use only values declared by both products and show the serving sizes.
 
-- Sugar, carbohydrate and sodium values are described factually, next to a published reference level.
-- Focus areas only change which facts are highlighted. They never diagnose or recommend treatment.
-- Allergens appear only when declared on the label. The app never says a product is allergy-safe.
-- A missing value is shown as "Not declared", never as zero and never estimated.
-- Allergy matching word lists are in `src/lib/allergens.ts`; halal display rules are in `src/lib/halal.ts`. Have both reviewed before real use.
-- Comparison uses only values both products declare, shows both serving sizes, and names its criteria instead of declaring an overall winner.
+## Prototype limitations
 
-The rules live in `src/lib/insights.ts`.
+The current version is a frontend prototype. In particular:
 
-## Project structure
+| Area | Current prototype behavior | Needed for a real-world release |
+| --- | --- | --- |
+| OCR and label reading | Displays a sample analysis; it does not read text from uploaded photos | Bangla/English OCR or vision model and a reliable nutrition-field parser |
+| Product catalogue | Contains 13 invented demo products | A sourced, maintained product database |
+| Barcode lookup | Supports manual validation and camera scanning where available; no live product lookup | A connected product database and barcode lookup service |
+| Product submissions | Stored only in the submitter's browser | Backend database, moderation, and verification workflow |
+| Image storage | Compressed images are stored in browser `localStorage` | Secure server-side object storage |
+| Accounts and sync | No accounts; data is browser-specific | Authentication and a user data store |
+| Halal information | Displays information from demo records; no product is verified | Packaging evidence, certification sources, and a review process |
 
-```
-src/
-  app/                 Routes (App Router) and global styles
-  components/          Reusable UI and screen views
-  data/
-    products.ts        Demo product catalogue (swap for a database)
-    glossary.ts        Ingredient explanations in Bangla and English
-  lib/
-    types.ts           Shared TypeScript types
-    insights.ts        Rule-based insight engine
-    productForm.ts     Form values, validation, conversion to Product
-    barcode.ts         GTIN check digit helpers
-    nutrition.ts       Teaspoons, package totals, basket totals, sorting
-    allergens.ts       Allergen word lists and matching
-    halal.ts           Halal label status rules
-    report.ts, pdf.ts  PDF comparison report
-    image.ts           Client-side image compression
-  types/               Ambient type declarations
-```
+Nutri-Lens does not claim product accuracy, medical suitability, allergen-free status, halal certification, user impact figures, or analysis accuracy.
 
-## Replacing demo data
-
-`src/data/products.ts` exports `DEMO_PRODUCTS: Product[]`. To use a real source, return the same `Product` shape from a database or API and update `AppProvider` to load it. Nothing else in the UI depends on where the records come from.
+For the full feature-by-feature status, read [SIMULATED.md](./SIMULATED.md).
 
 ## Data and privacy
 
-Saved products, recently viewed items, focus areas, allergen choices, shopping basket, submissions and compressed label images are kept in this browser's `localStorage`. Nothing is sent to a server. Clearing site data removes it.
+In this prototype, saved products, recently viewed items, preferences, allergen choices, shopping basket data, submissions, and compressed label images are stored in the current browser's `localStorage`. They are not sent to a Nutri-Lens server. Clearing the browser's site data removes this locally stored information.
 
-## Deploying
+## Project structure
 
-See [DEPLOY.md](./DEPLOY.md).
+```text
+src/
+├── app/          # Next.js pages and routes
+├── components/   # Reusable interface components
+├── data/         # Demo product catalogue and ingredient glossary
+├── lib/          # Nutrition, barcode, allergen, halal, and report logic
+└── types/        # TypeScript declarations
+```
 
-## Before you submit
+## Project documents
 
-See [CHECKLIST.md](./CHECKLIST.md).
+- [Simulated features and real-launch requirements](./SIMULATED.md)
+- [Deployment guide](./DEPLOY.md)
+- [Project changes](./CHANGES.md)
+- [Pre-submission checklist](./CHECKLIST.md)
+
+---
+
+## Disclaimer
+
+Nutri-Lens is an educational prototype intended to make packaged-food label information easier to explore. It is not a medical tool, does not replace professional advice, and should not be used as the sole basis for dietary or allergy-related decisions.
